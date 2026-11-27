@@ -1,21 +1,20 @@
 <div align="center">
 
+![Trove checks a Markdown archive and reports zero errors.](assets/trove-banner.svg)
+
 # trove
 
-**Keep audits, plans and specs in Markdown and check them with one command.**
+**Track audits, plans and specs in Markdown. Check the whole archive with one command.**
 
-Trove checks document headers and issue ledgers, finds open work by owner or priority, and builds reports from the files you keep in Git.
-
-[![Bun](https://img.shields.io/badge/runtime-Bun%201.4-f9f1e1?logo=bun&logoColor=000)](https://bun.sh)
-[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=fff)](https://www.typescriptlang.org)
-[![Biome](https://img.shields.io/badge/lint-Biome-60a5fa?logo=biome&logoColor=fff)](https://biomejs.dev)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+**[Create a demo store](#quick-start)** · [CLI reference](#commands) · [Connect an assistant](#assistants)
 
 **English** · [Русский](README.ru.md)
 
 </div>
 
----
+Trove checks document headers and issue ledgers, finds open work by owner or priority, and builds reports from the files you keep in Git.
+
+Run this from the trove repository to find the first open finding assigned to the `web` team in the [demo store](sandbox).
 
 ```console
 $ trove query items --store sandbox status=open owner=web --brief --limit 1
@@ -23,8 +22,6 @@ id      what
 WEB1-1  A message sent while offline is dropped silently: no retry, no "not sent" mark
 showing 1 of 6 items; pass --offset 1
 ```
-
-Run this from the trove repository to query its [demo store](sandbox).
 
 ## Why
 

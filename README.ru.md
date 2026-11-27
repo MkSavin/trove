@@ -1,21 +1,20 @@
 <div align="center">
 
+![Trove проверяет Markdown-архив и сообщает, что ошибок нет.](assets/trove-banner.svg)
+
 # trove
 
-**Храните аудиты, планы и спецификации в Markdown и проверяйте их одной командой.**
+**Ведите аудиты, планы и спецификации в Markdown. Проверяйте весь архив одной командой.**
 
-Trove проверяет заголовки документов и реестры, находит открытые пункты по ответственному или приоритету и собирает отчёты из файлов в Git.
-
-[![Bun](https://img.shields.io/badge/runtime-Bun%201.4-f9f1e1?logo=bun&logoColor=000)](https://bun.sh)
-[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=fff)](https://www.typescriptlang.org)
-[![Biome](https://img.shields.io/badge/lint-Biome-60a5fa?logo=biome&logoColor=fff)](https://biomejs.dev)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+**[Создать демохранилище](#быстрый-старт)** · [Справочник CLI](#команды) · [Подключить ассистента](#ассистенты)
 
 [English](README.md) · **Русский**
 
 </div>
 
----
+Trove проверяет заголовки документов и реестры, находит открытые пункты по ответственному или приоритету и собирает отчёты из файлов в Git.
+
+Запустите команду из репозитория trove, чтобы найти первый открытый пункт команды `web` в [демонстрационном хранилище](sandbox).
 
 ```console
 $ trove query items --store sandbox status=open owner=web --brief --limit 1
@@ -23,8 +22,6 @@ id      what
 WEB1-1  A message sent while offline is dropped silently: no retry, no "not sent" mark
 showing 1 of 6 items; pass --offset 1
 ```
-
-Запустите команду из репозитория trove, чтобы прочитать данные из [демонстрационного хранилища](sandbox).
 
 ## Зачем
 
