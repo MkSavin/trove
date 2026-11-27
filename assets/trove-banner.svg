@@ -1,30 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="210" viewBox="0 0 800 210" role="img" aria-labelledby="trove-title trove-description">
-  <title id="trove-title">trove</title>
-  <desc id="trove-description">Stacked Markdown documents beside a terminal running trove check and reporting zero errors.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="288" viewBox="0 0 1080 288" role="img" aria-labelledby="title desc">
+  <title id="title">trove</title>
+  <desc id="desc">An open file drawer, an audit sheet and its backlog entry, linked by finding WEB1-1.</desc>
   <defs>
-    <linearGradient id="trove-background" x2="1" y2="1">
-      <stop stop-color="#142730"/>
-      <stop offset="1" stop-color="#0a141d"/>
-    </linearGradient>
+    <radialGradient id="light" cx="30%" cy="46%" r="86%"><stop stop-color="#3b302c"/><stop offset=".65" stop-color="#211e1c"/><stop offset="1" stop-color="#171716"/></radialGradient>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="m0 5 5-5" stroke="#dfc8ac" opacity=".13"/></pattern>
+    <linearGradient id="front" x2="0" y2="1"><stop stop-color="#ae7058"/><stop offset="1" stop-color="#79493b"/></linearGradient>
   </defs>
-  <rect x="1" y="1" width="798" height="208" rx="22" fill="url(#trove-background)" stroke="#49616b"/>
-  <path d="M277 25v160M294 25v160" fill="none" stroke="#2d4651"/>
-
-  <g transform="translate(46 39)" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 10H0v33h38v-4M10 5H6v33h38v-4" stroke="#6a8a90"/>
-    <rect x="12" width="38" height="33" rx="4" fill="#1d3742" stroke="#8de0c1"/>
-    <path d="M20 22V11l6 6 6-6v11m9-11v11m-4-4 4 4 4-4" stroke="#a7f3d1"/>
+  <rect x="1" y="1" width="1078" height="286" rx="10" fill="url(#light)" stroke="#504039"/>
+  <!-- Archive drawer with staggered tab dividers. -->
+  <g stroke-linejoin="round">
+    <path d="m38 193 131-58 208 16-127 74Z" fill="#100f0e" opacity=".55"/>
+    <path d="m66 127 107-71 175 21-102 83Z" fill="#171614" stroke="#9e8371"/>
+    <path d="m78 151-3-53 9-7 44 5 8 10 133 15 2 49Z" transform="translate(67 -49)" fill="#78675b" stroke="#b19b88"/>
+    <path d="m78 151-3-53 9-7 44 5 8 10 133 15 2 49Z" transform="translate(44 -34)" fill="#9a8570" stroke="#c9b69d"/>
+    <path d="m78 151-3-53 9-7 44 5 8 10 133 15 2 49Z" transform="translate(25 -20)" fill="#b9a48a" stroke="#d5c4ae"/>
+    <path d="m81 158-4-49 9-6 45 5 8 10 132 15 2 47Z" fill="#d6c6ae" stroke="#ecdfce"/>
+    <path d="m66 127 180 22v61L66 185Z" fill="url(#front)" stroke="#d69b81"/>
+    <path d="m246 149 102-72v56l-102 77Z" fill="#60483d" stroke="#a28470"/>
+    <path d="m246 149 102-72v56l-102 77Z" fill="url(#hatch)"/>
+    <path d="m122 145 58 7v23l-58-8Z" fill="#53463a" stroke="#cbb28b"/>
+    <path d="m128 151 45 5v12l-45-6Z" fill="#e2cfae"/>
+    <path d="m138 156 23 3" stroke="#7c6855"/>
   </g>
-  <text x="44" y="153" fill="#f5fbf8" font-family="system-ui, Segoe UI, sans-serif" font-size="80" font-weight="750" letter-spacing="-5">trove</text>
-
-  <rect x="319" y="27" width="444" height="156" rx="13" fill="#101f29" stroke="#49616b"/>
-  <path d="M320 61h442" stroke="#3d5863"/>
-  <circle cx="342" cy="44" r="3.5" fill="#8de0c1"/>
-  <circle cx="355" cy="44" r="3.5" fill="#597481"/>
-  <circle cx="368" cy="44" r="3.5" fill="#597481"/>
-  <g font-family="Consolas, Liberation Mono, monospace">
-    <text x="341" y="105" fill="#e5f0f1" font-size="32"><tspan fill="#9db5be">$</tspan> trove check</text>
-    <path d="m344 143 7 7 13-15" fill="none" stroke="#a7f3d1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="381" y="154" fill="#a7f3d1" font-size="35" font-weight="700">0 errors</text>
+  <text x="66" y="249" fill="#e8e3da" font-family="Georgia,serif" font-size="38" font-style="italic">trove</text>
+  <path d="M163 237h159" stroke="#776357"/>
+  <!-- The same finding survives the trip from source ledger to report. -->
+  <g font-family="Consolas,monospace">
+    <g transform="rotate(-5 515 142)">
+      <rect x="370" y="57" width="303" height="180" rx="3" fill="#171615" opacity=".5"/>
+      <rect x="370" y="51" width="303" height="180" rx="3" fill="#dfd1b9"/>
+      <path d="M388 87h264" stroke="#a48d73"/>
+      <text x="392" y="77" font-size="15" fill="#594d40">AUDIT_WEB_1.md</text>
+      <text x="392" y="125" font-family="Georgia,serif" font-size="24" fill="#342e28">Web client</text>
+      <path d="M393 141h146m-146 7h89" stroke="#b19e83"/>
+      <rect x="389" y="167" width="243" height="31" rx="2" fill="#cbbb9f"/>
+      <text x="401" y="188" font-size="16" fill="#3b322b">WEB1-1</text>
+      <text x="552" y="188" font-size="14" fill="#524636">P1</text>
+    </g>
+    <path d="M627 177h38c29 0 23-38 53-38h16m-7-6 7 6-7 6" fill="none" stroke="#f28669" stroke-width="2"/>
+    <rect x="752" y="65" width="268" height="159" rx="4" fill="#2e2925" stroke="#8b7565"/>
+    <text x="771" y="93" font-size="16" fill="#e8e3da">BACKLOG.md</text>
+    <path d="M752 104h268m-254 64h240m-240 26h240" stroke="#645346"/>
+    <rect x="765" y="124" width="241" height="32" rx="2" fill="#503a30"/>
+    <text x="776" y="146" font-size="16" fill="#f6ae93">WEB1-1</text>
+    <text x="930" y="146" font-size="14" fill="#e3c1ac">open</text>
+    <text x="776" y="186" font-size="14" fill="#c5b6a4">WEB1-2</text>
+    <text x="776" y="213" font-size="14" fill="#c5b6a4">WEB1-3</text>
   </g>
 </svg>

@@ -1,10 +1,12 @@
 <div align="center">
 
-![Trove checks a Markdown archive and reports zero errors.](assets/trove-banner.svg)
+![An archive drawer and an audit finding carried into BACKLOG.md.](assets/trove-banner.svg)
 
 # trove
 
 **Track audits, plans and specs in Markdown. Check the whole archive with one command.**
+
+[![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Source runtime: Bun 1.4.3+](https://img.shields.io/badge/Bun-1.4.3%2B-343434?logo=bun)](package.json)
 
 **[Create a demo store](#quick-start)** · [CLI reference](#commands) · [Connect an assistant](#assistants)
 

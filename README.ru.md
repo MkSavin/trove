@@ -1,10 +1,12 @@
 <div align="center">
 
-![Trove проверяет Markdown-архив и сообщает, что ошибок нет.](assets/trove-banner.svg)
+![Архивная картотека и пункт аудита, который попадает в BACKLOG.md.](assets/trove-banner.svg)
 
 # trove
 
 **Ведите аудиты, планы и спецификации в Markdown. Проверяйте весь архив одной командой.**
+
+[![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Для исходников: Bun 1.4.3+](https://img.shields.io/badge/Bun-1.4.3%2B-343434?logo=bun)](package.json)
 
 **[Создать демохранилище](#быстрый-старт)** · [Справочник CLI](#команды) · [Подключить ассистента](#ассистенты)
 
