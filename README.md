@@ -2,9 +2,9 @@
 
 # trove
 
-**A plain-Markdown archive of audits, plans and specs, with one checker.**
+**Keep audits, plans and specs in Markdown and check them with one command.**
 
-The rules live in a config file, not in prose. Markdown stays the source of truth: people read the files as they are, and the toolkit checks, queries and reports on them.
+Trove checks document headers and issue ledgers, finds open work by owner or priority, and builds reports from the files you keep in Git.
 
 [![Bun](https://img.shields.io/badge/runtime-Bun%201.4-f9f1e1?logo=bun&logoColor=000)](https://bun.sh)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=fff)](https://www.typescriptlang.org)
@@ -18,32 +18,43 @@ The rules live in a config file, not in prose. Markdown stays the source of trut
 ---
 
 ```console
-$ trove check
-audits/AUDIT_WEB_1.md
-  12  error  status line says closed, header open                 status-line
-  21  error  7 cells against 6 in the header; a | inside a cell?  ledger-row-shape
-
-✖ 2 errors, 0 warnings, 1 info · 20 documents · 5 ledgers · 16 open items
+$ trove query items --store sandbox status=open owner=web --brief --limit 1
+id      what
+WEB1-1  A message sent while offline is dropped silently: no retry, no "not sent" mark
+showing 1 of 6 items; pass --offset 1
 ```
+
+Run this from the trove repository to query its [demo store](sandbox).
 
 ## Why
 
-- **One regulation.** Document types, statuses, ledger columns and lifecycle are data in `trove.yaml`. A new type, column or report is a config change, not a code change.
-- **Files are the truth.** Every document is ordinary Markdown in git. Anything the toolkit keeps, like the index or generated reports, is rebuilt from the files.
-- **Slices, not files.** `query` and `show` return one item or one section, so neither a person nor an assistant has to open a 200 KB backlog to read one finding.
+- Define your document types, statuses, ledger columns and reports in [`trove.yaml`](#config).
+- Read and edit the Markdown directly. Trove rebuilds the index and generated reports from those files.
+- Filter items with `trove query` and read a finding by ID with `trove show`. Assistants can use the same store through [MCP](#mcp).
 
 ## Quick start
 
-Needs git. Take a single-file binary from [Releases](https://github.com/MkSavin/trove/releases) and put it on `PATH` as `trove`, or install from source with [Bun](https://bun.sh) ≥ 1.4.
+You need Git with a committer name and email configured. Download the binary for your OS and architecture and name it `trove` (`trove.exe` on Windows). On macOS or Linux, make it executable with `chmod +x trove`. Put it on your `PATH` and run `trove --version` to confirm it is available. [Download trove](https://github.com/MkSavin/trove/releases)
+
+To install from source, run `bun add -g github:MkSavin/trove` with [Bun](https://bun.sh) 1.4.3 or newer.
+
+Run these commands in a directory where you can create a demo project and a sibling store.
 
 ```sh
-bun add -g github:MkSavin/trove    # or a binary from Releases
-cd ~/git/app                       # your project
-trove init                         # ../app-trove: a green store, linked and committed; nothing in the project tree
+mkdir trove-demo
+cd trove-demo
+git init
+mkdir web
+trove init --yes --lang en
 trove doc new audit "web client" --scope web/
 trove item add AUDIT_WEB_CLIENT_1 priority=P1 owner=web "what=Offline sends are lost"
-trove item close WEBCLIENT1-1 --commit 3f2a9c1
+trove query items status=open --brief
+trove check
 ```
+
+Trove creates `../trove-demo-trove` and links it via `.git/trove.yaml` in the demo project. The query lists `WEBCLIENT1-1`, and the check reports `0 errors`. If trove cannot find the store, run `trove doctor` from `trove-demo` to inspect the link.
+
+To close the finding and archive the audit, run `trove item close WEBCLIENT1-1 --archive`. The audit moves to `.archive/audits/` in the store.
 
 A teammate runs `trove clone <store-url>` in their clone of the project: the store lands next to it and is linked, again with nothing in the project tree. With `trove init --share` the project instead commits `.trove.yaml`, and a plain `trove clone` brings every store it names. Already keep such an archive by hand? `trove migrate ../notes ../app-trove` builds a store from it: git history and uncommitted work come along, the config is fitted to the documents, and the archive itself is only read.
 
@@ -332,6 +343,8 @@ Both workflows also start by hand: **Actions → ci → Run workflow** on any br
 `bun run e2e` drives the whole lifecycle through the CLI in a throwaway workspace: `init`, `doc new`, `item add`, `item close --archive`, `check`, `doctor`.
 
 **Releases.** Every user-facing change adds a note with `bunx changeset`. On `main`, the release workflow turns pending notes into a `chore: release` PR; merging it bumps the version, writes `CHANGELOG.md` and tags the release. Opening that PR needs a `GH_BYPASS_TOKEN` secret with contents and pull-request write access when the repository forbids Actions to create pull requests.
+
+`bun run release:version` applies the version bump, updates both plugin manifests and formats all three JSON files with Biome before the release PR is created.
 
 ## Roadmap
 

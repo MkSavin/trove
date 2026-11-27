@@ -28,7 +28,7 @@
     "e2e": "bun scripts/e2e.ts",
     "build": "bun scripts/build.ts",
     "schema": "bun src/cli/main.ts schema > schema/config.schema.json",
-    "release:version": "changeset version && bun scripts/sync-version.ts",
+    "release:version": "changeset version && bun scripts/sync-version.ts && biome format --write package.json plugin/.claude-plugin/plugin.json kimi.plugin.json",
     "prepare": "lefthook install"
   },
   "dependencies": {

@@ -2,9 +2,9 @@
 
 # trove
 
-**Архив аудитов, планов и спецификаций в обычном Markdown — с одной проверкой.**
+**Храните аудиты, планы и спецификации в Markdown и проверяйте их одной командой.**
 
-Правила живут в конфиге, а не в прозе. Markdown остаётся источником правды: люди читают файлы как есть, а инструмент их проверяет, ищет по ним и собирает отчёты.
+Trove проверяет заголовки документов и реестры, находит открытые пункты по ответственному или приоритету и собирает отчёты из файлов в Git.
 
 [![Bun](https://img.shields.io/badge/runtime-Bun%201.4-f9f1e1?logo=bun&logoColor=000)](https://bun.sh)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=fff)](https://www.typescriptlang.org)
@@ -18,32 +18,43 @@
 ---
 
 ```console
-$ trove check
-audits/AUDIT_WEB_1.md
-  12  error  status line says closed, header open                 status-line
-  21  error  7 cells against 6 in the header; a | inside a cell?  ledger-row-shape
-
-✖ 2 errors, 0 warnings, 1 info · 20 documents · 5 ledgers · 16 open items
+$ trove query items --store sandbox status=open owner=web --brief --limit 1
+id      what
+WEB1-1  A message sent while offline is dropped silently: no retry, no "not sent" mark
+showing 1 of 6 items; pass --offset 1
 ```
+
+Запустите команду из репозитория trove, чтобы прочитать данные из [демонстрационного хранилища](sandbox).
 
 ## Зачем
 
-- **Один регламент.** Типы документов, статусы, колонки реестра и жизненный цикл — данные в `trove.yaml`. Новый тип, колонка или отчёт — правка конфига, а не кода.
-- **Правда — в файлах.** Каждый документ — обычный Markdown в git. Всё, что хранит инструмент (индекс, сгенерированные отчёты), пересобирается из файлов.
-- **Срезы, а не файлы.** `query` и `show` возвращают один пункт или один раздел: ни человеку, ни ассистенту не нужно открывать бэклог на 200 КБ ради одной находки.
+- Настройте типы документов, статусы, колонки реестра и отчёты в [`trove.yaml`](#конфиг).
+- Читайте и правьте Markdown напрямую. Trove пересобирает индекс и отчёты из этих файлов.
+- Отбирайте пункты через `trove query` и читайте нужный пункт по ID через `trove show`. Ассистенты могут работать с тем же хранилищем через [MCP](#mcp).
 
 ## Быстрый старт
 
-Нужен git. Возьмите однофайловый бинарник из [Releases](https://github.com/MkSavin/trove/releases) и положите в `PATH` как `trove` или установите из исходников через [Bun](https://bun.sh) ≥ 1.4.
+Нужен Git с настроенными именем и почтой для коммитов. Скачайте бинарник для своей ОС и архитектуры и назовите его `trove` (`trove.exe` в Windows). В macOS или Linux сделайте файл исполняемым командой `chmod +x trove`. Добавьте его в `PATH` и проверьте установку командой `trove --version`. [Скачать trove](https://github.com/MkSavin/trove/releases)
+
+Для установки из исходников выполните `bun add -g github:MkSavin/trove` с [Bun](https://bun.sh) версии 1.4.3 или новее.
+
+Запустите эти команды из каталога, где можно создать демонстрационный проект и соседнее хранилище.
 
 ```sh
-bun add -g github:MkSavin/trove    # или бинарник из Releases
-cd ~/git/app                       # ваш проект
-trove init --lang ru               # ../app-trove: зелёное хранилище, связанное и закоммиченное; в дереве проекта ничего
+mkdir trove-demo
+cd trove-demo
+git init
+mkdir web
+trove init --yes --lang ru
 trove doc new audit "веб-клиент" --scope web/
-trove item add AUDIT_WEB_CLIENT_1 priority=P1 owner=web "what=Отправка без сети теряется"
-trove item close WEBCLIENT1-1 --commit 3f2a9c1
+trove item add AUDIT_VEB_KLIENT_1 priority=P1 owner=web "what=Отправка без сети теряется"
+trove query items status=open --brief
+trove check
 ```
+
+Trove создаст `../trove-demo-trove` и привяжет его через `.git/trove.yaml` в демонстрационном проекте. Запрос покажет `VEBKLIENT1-1`, а проверка выведет `0 errors`. Если trove не находит хранилище, запустите `trove doctor` из `trove-demo`, чтобы проверить привязку.
+
+Чтобы закрыть пункт и отправить аудит в архив, выполните `trove item close VEBKLIENT1-1 --archive`. Аудит переместится в `.archive/audits/` внутри хранилища.
 
 Коллега запускает `trove clone <адрес-хранилища>` в своём клоне проекта: хранилище встаёт рядом и привязывается, тоже без следов в дереве проекта. С `trove init --share` проект вместо этого коммитит `.trove.yaml`, и простой `trove clone` подтягивает все хранилища из него. Уже ведёте такой архив руками? `trove migrate ../notes ../app-trove` соберёт из него хранилище: история git и незакоммиченная работа переедут, конфиг подгоняется под документы, а сам архив только читается.
 
@@ -333,6 +344,8 @@ bun run trove check --store sandbox
 `bun run e2e` прогоняет весь цикл через CLI во временной папке: `init`, `doc new`, `item add`, `item close --archive`, `check`, `doctor`.
 
 **Релизы.** Каждое заметное для пользователя изменение добавляет заметку через `bunx changeset`. На `main` workflow релиза превращает накопленные заметки в PR `chore: release`; его слияние поднимает версию, пишет `CHANGELOG.md` и ставит тег. Если в репозитории Actions запрещено создавать PR, нужен секрет `GH_BYPASS_TOKEN` с правами на запись содержимого и pull request.
+
+`bun run release:version` повышает версию, обновляет манифесты обоих плагинов и форматирует все три JSON-файла через Biome перед созданием PR.
 
 ## План
 
